@@ -375,31 +375,20 @@ Subset used for Cyrillic and Latin text.
 </section>
 
 <section id="wallet" tabindex="-1" hidden>
-<h2>Кошелёк FinCoin</h2>
-<p class="sub">FinCoin — внутренние баллы за проверенный вклад в университетскую экосистему. Кошелёк использует учебный реестр событий.</p>
-<div class="grid">
-<div class="card stack">
-<h3>Начислить за вклад</h3>
-<label class="control">Событие<select id="event"></select></label>
-<p id="eventRule" class="muted"></p>
-<label class="control-inline"><input type="checkbox" id="approved">Подтвердить проверку вклада в демонстрации</label>
-<button id="credit" class="primary">Начислить FinCoin</button>
-<div id="walletStatus" class="status" role="status"></div>
+<div class="shop-heading">
+  <h2>Магазин FinCoin</h2>
+  <div class="shop-balance" aria-label="Доступно для покупок"><output id="shopBalance" aria-live="polite"></output></div>
 </div>
-<div class="card wallet"><h3>Текущий баланс</h3><strong class="metric" id="balance">0 FinCoin</strong><p class="muted">В пилоте подтверждение поступает от преподавателя, наставника, партнёра или ответственного подразделения. Уникальный идентификатор вклада защищает от двойного начисления.</p></div>
+<p class="sub">Мерч Финуниверситета и кофе за университетские монеты.</p>
+<div id="shopProducts" class="shop-grid"></div>
+<div class="card shop-rules">
+  <h3>Как заработать FinCoin</h3>
+  <ul>
+    <li><strong>Участие в жизни университета.</strong> За помощь в организации мероприятий, студенческие инициативы и другие активности монеты начисляет администрация университета по своему усмотрению.</li>
+    <li><strong>Оценка «5» на экзамене.</strong> За каждую пятёрку начисляется 5 FinCoin.</li>
+  </ul>
+  <p class="meta muted">Демо магазина. При первом открытии доступны 30 пробных FinCoin. Остаток сохраняется в этом браузере. Выдача товаров в демо не предусмотрена.</p>
 </div>
-<div class="grid">
-<div class="card stack">
-<h3>Потратить FinCoin</h3>
-<label class="control">Возможность<select id="reward"></select></label>
-<p id="rewardDetail" class="muted"></p>
-<button id="redeem" class="primary">Потратить FinCoin</button>
-<div id="rewardStatus" class="status" role="status"></div>
-<small>В учебном прототипе каждую возможность можно оформить один раз. Запись о покупке остаётся в кошельке.</small>
-</div>
-<div class="card"><h3>Мои покупки</h3><ul id="purchases"></ul></div>
-</div>
-<div class="card"><h3>История транзакций</h3><div class="table-wrap"><table><thead><tr><th scope="col">Событие</th><th scope="col">Основание</th><th scope="col">Изменение</th></tr></thead><tbody id="transactions"></tbody></table></div></div>
 </section>
 
 <section id="ethics" tabindex="-1" hidden>

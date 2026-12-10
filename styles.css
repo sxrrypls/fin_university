@@ -162,8 +162,6 @@ td button { min-width: 48px; width: 100%; padding: .34em }
 .bar-row { display: grid; grid-template-columns: minmax(95px, 1fr) 2fr 55px; align-items: center; gap: 8px; margin: 10px 0; font-size: .9rem }
 .track { height: 10px; border-radius: 7px; background: var(--wash); overflow: hidden }
 .track span { display: block; height: 100%; background: var(--secondary); border-radius: inherit }
-.wallet { background: var(--brand); color: var(--white) }
-.wallet .metric, .wallet .muted { color: var(--white) }
 details { padding: 10px 0; border-bottom: 1px solid var(--line) }
 summary { cursor: pointer; font-weight: 700 }
 details p { margin: 6px 0 }
@@ -201,3 +199,15 @@ section:focus { outline: none }
   nav button { flex: none }
 }
 @media (prefers-reduced-motion: reduce) { button { transition: none } }
+
+.shop-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px }
+.shop-balance { padding: .36rem .78rem; border-radius: 999px; background: var(--wash); color: var(--brand); font-weight: 700 }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,215px),1fr)); gap: 16px; margin-bottom: 20px }
+.product-card { padding: 0; overflow: hidden; display: flex; flex-direction: column }
+.product-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--wash) }
+.product-body { display: flex; flex: 1; flex-direction: column; padding: 14px }
+.product-action { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto }
+.product-action strong { color: var(--brand); white-space: nowrap }
+.product-message { margin: 0 }
+.product-message:not(:empty) { margin-top: .55rem }
+.shop-rules li + li { margin-top: .45rem }

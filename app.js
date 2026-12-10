@@ -79,19 +79,6 @@ const cases = {
     ["Спроектировать пилот планирования ресурсов для банковского сервиса.", "Метрики эффекта, критерии отката и отзыв партнёра."]
   ]
 };
-const events = {
-  feedback:["Микрокурс · улучшение ИИ-тьютора",20,"Преподаватель подтвердил, что обезличенная обратная связь использована при обновлении модуля."],
-  challenge:["Data Challenge · решение задачи партнёра",100,"Решение прошло контрольные тесты, результат принят партнёром."],
-  mentor:["Наставничество · создание модуля",50,"Модуль принят преподавателем и использован первокурсниками."],
-  anomaly:["Аномалия · ответственное сообщение",40,"Ответственное подразделение подтвердило уникальность и значимость сообщения."],
-  market:["Рыночная ценность · первый клиент",150,"Акселератор подтвердил работающий MVP и факт первой оплаты."],
-  export:["Экспорт знаний · открытый модуль",70,"Кафедра подтвердила, что модуль об истории российской финансовой инженерии использован другой образовательной платформой."]
-};
-const rewards = {
-  "reward-mentor":["Консультация с наставником",60,"Индивидуальный разбор идеи или первого результата по проекту."],
-  "reward-workshop":["Проектный практикум",90,"Дополнительная практическая сессия по подготовке данных и проверке решения."],
-  "reward-lab":["Дополнительная сессия в лаборатории",120,"Дополнительное окно для командной работы над прототипом."]
-};
 // Одни и те же правила отображаются в «Этике ИИ» и применяются сервисами.
 const ethicsRules = {
   mentorship:{value:"Преемственность традиций", where:"Публикация кейса", code:"caseReviewed", allow:({caseReviewed}) => caseReviewed,
@@ -101,7 +88,7 @@ const ethicsRules = {
   publicBenefit:{value:"Патриотизм", where:"Открытая публикация кейса", code:"hasPublicBenefitAndRights", allow:({hasPublicBenefitAndRights}) => hasPublicBenefitAndRights,
     example:"Открытая версия подходит для передачи другой российской образовательной площадке после подтверждения пользы и прав на повторное использование."},
   learningFirst:{value:"Приоритет духовного над материальным", where:"Подбор R&D", code:"evidenceScore + interestScore", weight:({evidenceScore, interestScore}) => evidenceScore + interestScore,
-    example:"Алгоритм ранжирует проекты по подтверждённым навыкам и интересу. Кошелёк FinCoin не участвует в расчёте."},
+    example:"Алгоритм ранжирует проекты по подтверждённым навыкам и интересу. Баланс FinCoin не участвует в расчёте."},
   quality:{value:"Профессионализм", where:"Двухлетний прогноз", code:"previous > 0 && recent > 0", allow:({previous, recent}) => previous > 0 && recent > 0,
     example:"Если в одном из сравниваемых периодов нет семейства нужной темы, модель выводит «Данные не найдены» и не даёт числового прогноза."},
   novelty:{value:"Процесс созидания", where:"Коммерческий сценарий", code:"noveltyReview", allow:({noveltyReview}) => noveltyReview,
@@ -412,107 +399,72 @@ byId("prepareCase").addEventListener("click", () => {
     : "Кейс готов для учебной группы. Открытая публикация ждёт подтверждения пользы и прав.";
 });
 
-const storageKey = "finuniversity-4-wallet-v1";
-const transactions = {...events, ...Object.fromEntries(Object.entries(rewards).map(([key, [name, cost, reason]]) =>
-  [key, [name, -cost, reason]]
-))};
-function readTransactions() {
+const products = [
+  {id:"cream", name:"Светлая футболка", description:"Футболка с небольшой эмблемой Финуниверситета.", price:25, image:"shirt-cream"},
+  {id:"teal", name:"Бирюзовая футболка", description:"Футболка с изображением главного корпуса.", price:25, image:"shirt-teal"},
+  {id:"tote", name:"Шоппер с манулом", description:"Хлопковый шоппер с принтом манула-космонавта.", price:15, image:"tote"},
+  {id:"pallas", name:"Плюшевый манул", description:"Мягкая игрушка с вышитой улыбкой и бирюзовым шарфом.", price:30, image:"pallas"},
+  {id:"coffee", name:"Кофе", description:"Стакан кофе в университетской кофейне.", price:10, image:"coffee"}
+];
+
+const shopKey = "finuniversity-4-shop-v1";
+const startingBalance = 30;
+const previousAmounts = {
+  feedback:20, challenge:100, mentor:50, anomaly:40, market:150, export:70,
+  "reward-mentor":-60, "reward-workshop":-90, "reward-lab":-120
+};
+function readShopBalance() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-    if (Array.isArray(saved)) return [...new Set(saved.filter(key => Object.hasOwn(transactions,key)))];
+    const saved = JSON.parse(localStorage.getItem(shopKey) ?? "null");
+    if (Number.isSafeInteger(saved) && saved >= 0) return saved;
+    const previous = JSON.parse(localStorage.getItem("finuniversity-4-wallet-v1") ?? "null");
+    if (Array.isArray(previous) && previous.some(id => Object.hasOwn(previousAmounts,id))) {
+      return Math.max(0,[...new Set(previous)].reduce((total,id) =>
+        total + (Object.hasOwn(previousAmounts,id) ? previousAmounts[id] : 0),0));
+    }
   } catch {}
   return null;
 }
-let ledger = readTransactions() ?? [];
-function updateLedger(change) {
-  const apply = () => {
-    ledger = readTransactions() ?? ledger;
-    if (change()) {
-      try { localStorage.setItem(storageKey, JSON.stringify(ledger)); } catch {}
+let shopBalance = readShopBalance() ?? startingBalance;
+function renderShopBalance() {
+  byId("shopBalance").textContent = shopBalance + " FinCoin";
+}
+
+byId("shopProducts").innerHTML = products.map(({id,name,description,price,image}) =>
+  '<article class="card product-card"><img src="./assets/shop/' + image +
+  '.webp" width="640" height="640" loading="lazy" decoding="async" alt="' + name +
+  '"><div class="product-body"><h3>' + name + '</h3><p class="meta muted">' + description +
+  '</p><div class="product-action"><strong>' + price + ' FinCoin</strong><button class="primary" data-product="' +
+  id + '" aria-label="Купить: ' + name + ' за ' + price + ' FinCoin">Купить</button></div>' +
+  '<p class="product-message meta" data-message="' + id + '" role="status"></p></div></article>'
+).join("");
+
+byId("shopProducts").addEventListener("click", ({target}) => {
+  const button = target.closest("button[data-product]");
+  if (!button) return;
+  const product = products.find(item => item.id === button.dataset.product);
+  if (!product) return;
+  const message = byId("shopProducts").querySelector('[data-message="' + product.id + '"]');
+  const purchase = () => {
+    shopBalance = readShopBalance() ?? shopBalance;
+    if (shopBalance < product.price) {
+      message.textContent = "Не хватает " + (product.price - shopBalance) + " FinCoin.";
+    } else {
+      shopBalance -= product.price;
+      try { localStorage.setItem(shopKey,JSON.stringify(shopBalance)); } catch {}
+      message.textContent = "Куплено. Списано " + product.price + " FinCoin.";
     }
-    updateWallet();
+    renderShopBalance();
   };
-  if (navigator.locks) {
-    navigator.locks.request(storageKey, apply).catch(apply);
-  } else {
-    apply();
-  }
-}
-function getBalance() {
-  return ledger.reduce((sum,key) => sum + transactions[key][1],0);
-}
+  if (navigator.locks) navigator.locks.request(shopKey,purchase);
+  else purchase();
+});
 window.addEventListener("storage", event => {
-  if (event.key === storageKey) {
-    ledger = readTransactions() ?? [];
-    updateWallet();
-  }
+  if (event.key !== shopKey) return;
+  shopBalance = readShopBalance() ?? startingBalance;
+  renderShopBalance();
 });
-byId("event").innerHTML = Object.entries(events).map(([id,[name,score]]) =>
-  '<option value="' + id + '">' + name + ' (+' + score + ')</option>').join("");
-byId("reward").innerHTML = Object.entries(rewards).map(([id,[name,cost]]) =>
-  '<option value="' + id + '">' + name + ' · ' + cost + ' FinCoin</option>').join("");
-function updateWallet() {
-  byId("eventRule").textContent = events[byId("event").value][2];
-  byId("rewardDetail").textContent = rewards[byId("reward").value][2];
-  byId("balance").textContent = getBalance() + " FinCoin";
-  const purchases = ledger.filter(key => Object.hasOwn(rewards,key));
-  byId("purchases").innerHTML = purchases.length ? purchases.map(key => {
-    const [name, cost] = rewards[key];
-    return '<li>' + name + ' · ' + cost + ' FinCoin</li>';
-  }).join("") : '<li class="muted">Покупок пока нет.</li>';
-  byId("transactions").innerHTML = ledger.length ? ledger.slice().reverse().map(key => {
-    const [name, points, reason] = transactions[key];
-    const type = points > 0 ? "Начисление" : "Покупка";
-    const amount = (points > 0 ? "+" : "−") + Math.abs(points);
-    return '<tr><th scope="row">' + name + '</th><td>' + type + '. ' + reason + '</td><td>' + amount + '</td></tr>';
-  }).join("") : '<tr><td colspan="3" class="muted">История пуста. Выберите вклад и подтвердите его проверку.</td></tr>';
-}
-byId("event").addEventListener("change", () => {
-  byId("approved").checked = false;
-  byId("walletStatus").textContent = "";
-  updateWallet();
-});
-byId("credit").addEventListener("click", () => {
-  const status = byId("walletStatus");
-  const key = byId("event").value;
-  const approved = byId("approved").checked;
-  updateLedger(() => {
-    if (ledger.includes(key)) {
-      status.textContent = "Этот вклад уже учтён.";
-      return false;
-    }
-    if (!approved) {
-      status.textContent = "Требуется подтверждение проверки.";
-      return false;
-    }
-    ledger.push(key);
-    status.textContent = "Начислено +" + events[key][1] + " FinCoin.";
-    byId("approved").checked = false;
-    return true;
-  });
-});
-byId("reward").addEventListener("change", () => {
-  byId("rewardStatus").textContent = "";
-  updateWallet();
-});
-byId("redeem").addEventListener("click", () => {
-  const key = byId("reward").value;
-  const [name, cost] = rewards[key];
-  const status = byId("rewardStatus");
-  updateLedger(() => {
-    if (ledger.includes(key)) {
-      status.textContent = "Эта возможность уже оформлена.";
-      return false;
-    }
-    if (getBalance() < cost) {
-      status.textContent = "Не хватает " + (cost - getBalance()) + " FinCoin.";
-      return false;
-    }
-    ledger.push(key);
-    status.textContent = "Оформлено: «" + name + "». Списано " + cost + " FinCoin.";
-    return true;
-  });
-});
+renderShopBalance();
 
 byId("ethicsRules").innerHTML = Object.entries(ethicsRules).map(([key,{value,where,code,example}]) =>
   '<details' + (key === "consent" ? ' open' : '') + '><summary>' + value +
@@ -526,7 +478,7 @@ function setDefaults() {
   showHeat(byId("heat").querySelector("button"));
   showStrategy(winningStrategy);
   skills.forEach(({start},index) => byId("skill" + index).value = start);
-  ["interest","horizon","scenario","patent","brief","year","event","reward"].forEach(id => byId(id).selectedIndex = 0);
+  ["interest","horizon","scenario","patent","brief","year"].forEach(id => byId(id).selectedIndex = 0);
   ["industryEvidence","stretch","partnerConsent","caseSources","caseReviewed","casePublic"].forEach(id => byId(id).checked = false);
   byId("skillEvidence").checked = true;
   Object.keys(pilotInputs).forEach(key => delete pilotInputs[key]);
@@ -539,10 +491,6 @@ function setDefaults() {
   updateForecast();
   updatePatent();
   updateCase();
-  byId("approved").checked = false;
-  byId("walletStatus").textContent = "";
-  byId("rewardStatus").textContent = "";
-  updateWallet();
 }
 setDefaults();
 byId("patentFile").disabled = true;
