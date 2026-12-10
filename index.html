@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Интерактивный учебный прототип Финансового университета 4.0">
+<title>Архитектура Финуниверситета 4.0</title>
+<!-- Open Sans © 2010–2011 Google Corporation. Apache License, Version 2.0. https://www.apache.org/licenses/LICENSE-2.0
+Subset used for Cyrillic and Latin text.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+-->
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#dashboard">К содержанию</a>
+<header class="portal-header">
+<div class="brandbar"><div class="wrap">
+<div class="brand-identity"><span class="brand-title">Финансовый университет</span><span class="brand-subtitle">При Правительстве Российской Федерации</span></div>
+<a class="institution-link" href="https://www.fa.ru/" target="_blank" rel="noopener">Официальный сайт · fa.ru</a>
+</div></div>
+<div class="hero-shell"><div class="wrap">
+<section class="hero" aria-labelledby="project-title">
+<div class="hero-copy">
+<p class="context">Учебный проект факультета ИТ и анализа больших данных</p>
+<h1 id="project-title">Архитектура<br>Финуниверситета 4.0</h1>
+<p class="hero-intro">Как соединить обучение, индустриальные проекты и развитие студента в одном цифровом кампусе.</p>
+<a class="hero-cta" href="#dashboard">Открыть дашборд</a>
+</div>
+<figure class="hero-photo">
+<img src="./assets/main-campus.webp" width="1440" height="1080" alt="Фасад главного корпуса Финансового университета с колоннами и вывеской" fetchpriority="high" decoding="async">
+<figcaption>Главный корпус · <a href="https://commons.wikimedia.org/wiki/File:Finuniver_mainbuilding.jpg" target="_blank" rel="noopener">Kukusru / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption>
+</figure>
+</section>
+</div></div>
+</header>
+<div class="navigation" id="project-nav"><nav class="wrap" aria-label="Разделы проекта">
+<button data-page="diagnosis">Диагностика</button><button data-page="strategy">Стратегия</button><button data-page="technology">Технологии</button><button data-page="wallet">FinCoin</button><button data-page="ethics">Этика ИИ</button><button data-page="defense">Защита и источники</button>
+</nav></div>
+<main class="wrap" id="dashboard" tabindex="-1">
+<section id="diagnosis" tabindex="-1">
+<h2>Где теряется связь с индустрией</h2>
+<p class="sub">Сравнение кооперации в инновационной деятельности обрабатывающей промышленности. Показатели приведены в публикации Финуниверситета со ссылкой на Минэкономразвития РФ.</p>
+<div class="grid three">
+<div class="card metric-card"><div>Кооперация с университетами</div><strong class="metric">34,7%</strong><small>Публикация и условие задачи</small></div>
+<div class="card metric-card"><div>Кооперация с поставщиками</div><strong class="metric">55,7%</strong><small>В условии указано 55%</small></div>
+<div class="card metric-card"><div>Разрыв по публикации</div><strong class="metric">21,0 п. п.</strong><small>По условию задачи — 20,3 п. п.</small></div>
+</div>
+<div class="grid">
+<div class="card">
+<h3>Тепловая карта барьеров</h3>
+<p class="meta muted">Проектные гипотезы команды. Выберите оценку, чтобы увидеть причину, решение и способ проверки.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Барьер</th><th scope="col">Вход</th><th scope="col">Работа</th><th scope="col">Внедрение</th></tr></thead><tbody id="heat"></tbody></table></div>
+<p class="notes meta muted">1 — низкий риск · 2 — средний · 3 — высокий.</p>
+<div id="heatDetail" class="callout" role="status"></div>
+</div>
+<div class="card">
+<h3>Потоки данных Университета 4.0</h3>
+<div class="flow" aria-label="Схема потоков данных">
+<div class="node"><strong>Источники</strong>Учебная платформа, задачи банков, вакансии, патенты, датчики загрузки лабораторий.</div><div class="arrow" aria-hidden="true">→</div>
+<div class="node"><strong>Обработка</strong>Разграничение доступа, проверка качества, единый справочник навыков, агрегирование сигналов.</div><div class="arrow" aria-hidden="true">→</div>
+<div class="node"><strong>Решения</strong>Подбор R&amp;D, микромодули, сценарии спроса, подбор времени лаборатории.</div>
+</div>
+<p class="meta"><strong>Обратная связь.</strong> Наставник проверяет результат, партнёр оценивает применимость, студент уточняет профиль. Кафедра обновляет каталог кейсов и учебные модули.</p>
+<p class="meta"><strong>IoT в кампусе.</strong> Датчики отправляют сведения о загрузке помещений. Сервис бронирования использует агрегаты по аудитории и часу. Персональный рейтинг от этих сведений не зависит.</p>
+</div>
+</div>
+<div class="campus-gallery">
+<h3>Финуниверситет в фотографиях</h3>
+<div class="grid">
+<figure class="photo-card">
+<img src="./assets/winter-campus.webp" width="820" height="615" loading="lazy" decoding="async" alt="Главный корпус Финансового университета зимой">
+<figcaption><strong>Главный корпус зимой</strong><span><a href="https://commons.wikimedia.org/wiki/File:Finance_University_of_Russia.JPG" target="_blank" rel="noopener">Andreykor / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></span></figcaption>
+</figure>
+<figure class="photo-card">
+<img src="./assets/archive-campus.webp" width="820" height="533" loading="lazy" decoding="async" alt="Здание Финансового университета на архивной фотографии 2003 года">
+<figcaption><strong>Финуниверситет в 2003 году</strong><span>С. Н. Поминов · <a href="https://www.mos.ru/news/item/87220073/" target="_blank" rel="noopener">Главархив Москвы / Mos.ru</a> · <a href="https://commons.wikimedia.org/wiki/File:History_of_Finance_University_01.jpg" target="_blank" rel="noopener">снимок</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></figcaption>
+</figure>
+</div></div>
+</section>
+
+<section id="strategy" tabindex="-1" hidden>
+<h2>Какую траекторию выбрать</h2>
+<p class="sub">Задача факультета — дать первокурснику возможность выполнить первый индустриальный кейс за месяц. Сравнение ниже — экспертная оценка команды по шкале от 1 до 5.</p>
+<div class="card" style="margin-bottom:16px">
+<h3>Матрица выбора</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Критерий</th><th scope="col">Вес</th><th scope="col">А · Акселератор</th><th scope="col">Б · Региональный кластер</th><th scope="col">В · Экосистема</th></tr></thead><tbody id="strategyMatrix"></tbody></table></div>
+<p class="callout" id="strategyWinner"></p>
+</div>
+<div class="grid">
+<div class="card">
+<h3>Плюсы, ограничения и условия запуска</h3>
+<div class="actions" id="strategyButtons">
+<button data-strategy="a">А · Стартапы</button><button data-strategy="b">Б · Регион</button><button data-strategy="c">В · Кампус</button>
+</div>
+<div id="strategyDetail" class="callout" role="status"></div>
+</div>
+<div class="card">
+<h3>Как запустить выбранную траекторию</h3>
+<ol>
+<li><strong>Подготовка.</strong> Деканат выделяет одну группу и куратора. Преподаватели SQL и Python договариваются с партнёром о брифе, учебной выборке, критериях приёмки и доступности наставника.</li>
+<li><strong>Первый месяц.</strong> Подключаем профиль навыков, каталог брифов и запись на консультацию в одном кабинете. На старте достаточно согласованного обмена с LMS и участниками пилота. «Шину Данных» рассматриваем для интеграции после пилота.</li>
+<li><strong>Конец месяца.</strong> Сравниваем с исходным процессом долю участников, сдавших первую принятую работу к 30-му дню без повторной заявки, и медианное время до подтверждения проекта.</li>
+<li><strong>Расширение.</strong> После проверки процесса подключаем бронирование лаборатории и новые брифы. Команды с продуктом передаём в акселератор, а региональные задачи добавляем при наличии заказчика и данных.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="technology" tabindex="-1" hidden>
+<h2>Как данные превращаются в решения</h2>
+<p class="sub">Ценности из Кодекса этики задают правила подбора проектов, передачи профиля, публикации кейсов и отбора исследовательских тем. Патентные публикации реальные. Профили студентов и отраслевые сценарии демонстрационные.</p>
+<div class="grid">
+<div class="card">
+<h3>Цифровой двойник и подбор R&amp;D</h3>
+<p class="meta muted">Навыки подтверждают диагностическая работа, портфолио и рубрика наставника. Шкала 0–5. Здесь значения можно изменить вручную.</p>
+<label class="control-inline"><input id="skillEvidence" type="checkbox" checked>Уровни навыков подтверждены работами</label>
+<div id="skills"></div>
+<label class="control">Интерес<select id="interest"><option value="risk">Риск-аналитика</option><option value="data">Инженерия данных</option></select></label>
+<div id="match" class="callout" aria-live="polite"></div>
+<label class="control-inline"><input id="stretch" type="checkbox">Студент выбрал задание повышенной сложности</label>
+<label class="control-inline"><input id="partnerConsent" type="checkbox">Студент согласен передать контакты и подтверждённые навыки наставнику выбранного проекта</label>
+<button id="sendProfile">Сформировать карточку для наставника</button>
+<p id="profileStatus" class="status notes" role="status"></p>
+<div id="rdTimeline" hidden><ol class="timeline meta">
+<li>Дни 1–7. Студент заполняет профиль и решает диагностическую задачу.</li>
+<li>Дни 8–14. Проходит микромодуль и выбирает карточку отраслевой задачи.</li>
+<li>Дни 15–21. Куратор проверяет подбор, студент подтверждает заявку, партнёр назначает наставника и даёт учебную выборку.</li>
+<li>Дни 22–30. Студент отдаёт первый результат на проверку наставнику.</li>
+</ol></div>
+<button id="showTimeline" aria-expanded="false" aria-controls="rdTimeline" style="margin-top:12px">Показать первый месяц</button>
+<details><summary>Правило подбора</summary><p class="meta">Для каждого проекта усредняются три отношения «имеющийся навык / требуемый» с ограничением до 1. Покрытие даёт до 80 баллов из 100, интерес — ещё 20. При равенстве выше проект по интересу. Микромодуль закрывает самый большой абсолютный разрыв требований. Балл служит для объяснения подбора. Заявку подтверждают студент и куратор.</p></details>
+</div>
+<div class="card">
+<h3>Big Data · сигналы спроса на 3–5 лет</h3>
+<label class="control">Горизонт<select id="horizon"><option value="3">3 года</option><option value="4">4 года</option><option value="5">5 лет</option></select></label>
+<label class="control">Сценарий<select id="scenario"><option value="base">Базовый</option><option value="up">Ускорение цифровых проектов</option><option value="down">Сокращение бюджетов</option></select></label>
+<div id="forecast" aria-live="polite"></div>
+<label class="control-inline"><input id="industryEvidence" type="checkbox">Приоритет подтверждён запросами партнёров и независимым источником вакансий</label>
+<p id="forecastPolicy" class="callout meta" role="status"></p>
+<details><summary>Как построить промышленную модель</summary>
+<p class="meta">Ежеквартально собирать вакансии, агрегированные запросы работодателей, отраслевые стратегии и динамику финансирования проектов. Удалять дубли вакансий, сопоставлять синонимы навыков и проверять покрытие по отраслям и регионам.</p>
+<p class="meta">Обучать модель по временным рядам, оценивать ошибку на отложенных периодах и сравнивать с простым прогнозом по тренду. Публиковать диапазоны и допущения. Если спрос подтверждают несколько источников, образовательный комитет решает, какой модуль обновить, и сверяет результат после пилота.</p>
+</details>
+</div>
+<div class="card" id="patentMonitor">
+<h3>Предиктивная наука · патенты и прогноз на 24 месяца</h3>
+<p class="meta">Мониторинг считает патентные семейства по проверяемым публикациям и отдельно оценивает готовность темы к коммерческому пилоту.</p>
+<p id="patentCoverage" class="muted meta"></p>
+<label class="control">Исследовательская тема<select id="patent"><option value="graph">Графовые модели для анализа риска</option><option value="syn">Синтетические данные для финансовых исследований</option><option value="doc">Извлечение данных из финансовых документов</option></select></label>
+<div class="table-wrap"><table><thead><tr><th scope="col">Тема</th><th scope="col">12 пред. мес.</th><th scope="col">12 посл. мес.</th><th scope="col">Через 2 года*</th></tr></thead><tbody id="patentRank"></tbody></table></div>
+<p class="meta notes muted">* Оценка годового числа семейств через два года при продолжении тренда в сопоставимой выборке.</p>
+<p id="patentLeader" class="notes"></p>
+<div id="patentResult" class="callout" aria-live="polite"></div>
+<details><summary>Патентный реестр и обновление данных</summary>
+<p class="meta"><a href="https://www.wipo.int/en/web/patentscope" target="_blank" rel="noopener">PATENTSCOPE ВОИС</a> · <a href="https://worldwide.espacenet.com/" target="_blank" rel="noopener">Espacenet ЕПВ</a>. Проверяйте новые публикации по темам и загружайте записи. Импорт дополняет реестр и пересчитывает прогноз прямо в браузере.</p>
+<label class="control">Добавить записи в формате JSON<input id="patentFile" type="file" accept=".json,application/json"></label>
+<button id="exportPatents">Скачать реестр и шаблон</button>
+<p id="patentImportStatus" class="status notes" role="status"></p>
+<div id="patentRecords" class="meta notes"></div>
+<p class="meta notes">Поля записи: <code>topic</code> (graph, syn или doc), <code>publication</code> (номер), <code>family</code> (идентификатор семейства), <code>date</code> (ГГГГ-ММ-ДД). Для промышленного мониторинга: еженедельная загрузка через авторизованный EPO OPS, классификация названий и аннотаций по темам, сверка с PATENTSCOPE, проверка на прошлых периодах. Автоматический поток к данному HTML не подключён.</p>
+</details>
+<details open><summary>Коммерческий сценарий пилота</summary>
+<p class="meta">Введите сценарные данные по выбранной теме. Для выручки используйте цену пилота и обоснованные продажи, для затрат — разработку, внедрение и поддержку. Патентный тренд измеряется отдельно.</p>
+<label class="control-inline"><input id="buyer" type="checkbox">Заказчик подтвердил готовность оплатить пилот</label>
+<label class="control">Ожидаемая выручка за 24 месяца, тыс. ₽<input id="pilotBudget" type="number" min="0" step="any" inputmode="decimal"></label>
+<label class="control">Ожидаемые полные затраты за 24 месяца, тыс. ₽<input id="pilotCost" type="number" min="0" step="any" inputmode="decimal"></label>
+<label class="control-inline"><input id="novelty" type="checkbox">Кафедра проверила отличие от аналогов и возможность использования результата</label>
+<p id="marketResult" class="callout meta" role="status"></p>
+</details>
+</div>
+<div class="card">
+<h3>Один бриф · кейсы по курсам</h3>
+<p class="meta muted">Демонстрационные брифы с условными ролями Сбера и ВТБ.</p>
+<label class="control">Бриф<select id="brief"><option value="risk">Сбер · мониторинг качества кредитных данных</option><option value="data">ВТБ · аналитика загрузки банковских сервисов</option></select></label>
+<label class="control">Курс<select id="year"><option value="1">Первый</option><option value="2">Второй</option><option value="3">Третий</option><option value="4">Четвёртый</option></select></label>
+<div id="courseCase" class="callout" aria-live="polite"></div>
+<label class="control-inline"><input id="caseSources" type="checkbox">Автор брифа и источники учебных данных указаны</label>
+<label class="control-inline"><input id="caseReviewed" type="checkbox">Преподаватель проверил критерии и согласовал кейс с наставником</label>
+<label class="control-inline"><input id="casePublic" type="checkbox">Для открытого сценария указана польза для российской образовательной площадки и разрешено повторное использование</label>
+<button id="prepareCase">Подготовить публикацию</button>
+<p id="caseStatus" class="status notes" role="status"></p>
+</div>
+</div>
+</section>
+
+<section id="wallet" tabindex="-1" hidden>
+<h2>Кошелёк FinCoin</h2>
+<p class="sub">FinCoin — внутренние баллы за проверенный вклад в университетскую экосистему. Кошелёк использует учебный реестр событий.</p>
+<div class="grid">
+<div class="card stack">
+<h3>Начислить за вклад</h3>
+<label class="control">Событие<select id="event"></select></label>
+<p id="eventRule" class="muted"></p>
+<label class="control-inline"><input type="checkbox" id="approved">Подтвердить проверку вклада в демонстрации</label>
+<button id="credit" class="primary">Начислить FinCoin</button>
+<div id="walletStatus" class="status" role="status"></div>
+</div>
+<div class="card wallet"><h3>Текущий баланс</h3><strong class="metric" id="balance">0 FinCoin</strong><p class="muted">В пилоте подтверждение поступает от преподавателя, наставника, партнёра или ответственного подразделения. Уникальный идентификатор вклада защищает от двойного начисления.</p></div>
+</div>
+<div class="grid">
+<div class="card stack">
+<h3>Потратить FinCoin</h3>
+<label class="control">Возможность<select id="reward"></select></label>
+<p id="rewardDetail" class="muted"></p>
+<button id="redeem" class="primary">Потратить FinCoin</button>
+<div id="rewardStatus" class="status" role="status"></div>
+<small>В учебном прототипе каждую возможность можно оформить один раз. Запись о покупке остаётся в кошельке.</small>
+</div>
+<div class="card"><h3>Мои покупки</h3><ul id="purchases"></ul></div>
+</div>
+<div class="card"><h3>История транзакций</h3><div class="table-wrap"><table><thead><tr><th scope="col">Событие</th><th scope="col">Основание</th><th scope="col">Изменение</th></tr></thead><tbody id="transactions"></tbody></table></div></div>
+</section>
+
+<section id="ethics" tabindex="-1" hidden>
+<h2>Этика ИИ</h2>
+<p class="sub">Десять корпоративных ценностей из п. 3.2 Кодекса этики Финуниверситета влияют на действия платформы. Откройте пример, чтобы посмотреть, какое правило выполняет код.</p>
+<div class="card">
+<div id="ethicsRules"></div>
+<p class="notes meta"><a href="#dashboard" id="goTechnology">Открыть технологии и применить эти правила</a></p>
+</div>
+</section>
+
+<section id="defense" tabindex="-1" hidden>
+<h2>Защита проекта</h2>
+<p class="sub">Сценарий на 8 минут 30 секунд. Дашбордом можно управлять с клавиатуры или мышью.</p>
+<div class="grid">
+<div class="card">
+<h3>Порядок демонстрации</h3>
+<ol class="timeline">
+<li><strong>0:00–1:20 · Диагностика.</strong> Сравните показатели кооперации. Откройте ячейку высокого риска и объясните, как команда проверит гипотезу.</li>
+<li><strong>1:20–2:20 · Стратегия.</strong> Покажите матрицу с весами, сравните плюсы и минусы трёх вариантов и объясните, почему экосистема получила самый высокий балл для пилота первого курса.</li>
+<li><strong>2:20–5:10 · Технологии.</strong> Измените навыки и интерес, покажите причину подбора и план первого месяца. Переключите горизонт и сценарий спроса. Откройте патентный реестр, сравните прогноз на два года и измените коммерческий сценарий. Покажите, как меняется кейс при смене курса.</li>
+<li><strong>5:10–6:30 · FinCoin.</strong> Подтвердите Data Challenge и начислите 100 FinCoin. В каталоге выберите «Консультация с наставником» за 60 FinCoin. Покажите остаток 40 FinCoin, покупку и обе записи в истории.</li>
+<li><strong>6:30–8:00 · Этика ИИ.</strong> Откройте «Партнёрство» и «Порядочность», покажите правила кода. Через ссылку перейдите в «Технологии» и попробуйте сформировать карточку наставнику сначала без согласия, затем с согласием студента.</li>
+<li><strong>8:00–8:30 · Итог.</strong> Объясните, как студент, преподаватель и партнёр совместно улучшают и учебный модуль, и индустриальный проект.</li>
+</ol>
+<p><strong>Вопрос для обсуждения.</strong> Какие подтверждения нужны, чтобы кафедра перевела пилотный кейс в обязательный учебный модуль?</p>
+<button id="resetDemo" style="margin-top:12px">Сбросить демонстрацию</button> <span id="resetStatus" role="status"></span>
+</div>
+<div class="card">
+<h3>Источники</h3>
+<ul class="testlist">
+<li>Данные и постановка проблемы. <a href="https://www.fa.ru/university/structure/university/uso/press-service/press-releases/universitet-4-0-evolyutsiya-ot-khranitelya-znaniy-k-drayveru-innovatsiy" target="_blank" rel="noopener">Финуниверситет, «Университет 4.0»</a> и выданное задание к семинару.</li>
+<li>Корпоративные ценности. <a href="https://www.fa.ru/upload/iblock/d37/4q0liwt6w250dou6oqsd3um6ap7c89le/Prikaz-po-osnovnoy-deyatelnosti-_-0879_o-ot-31.03.2025-Ob-utverzhdenii-Kodeksa-etiki-Finansovogo-universiteta.pdf#page=5" target="_blank" rel="noopener">Кодекс этики Финуниверситета, п. 3.2</a>.</li>
+<li>Контекст пилота. <a href="https://www.fa.ru/university/structure/university/crpo/projects/project-data/" target="_blank" rel="noopener">«Шина Данных»</a>, <a href="https://www.fa.ru/university/press-center/soft-skills-club-i-sber-zapuskayut-sovmestnyy-karerno-obrazovatelnyy-spetsproekt-insaydery" target="_blank" rel="noopener">спецпроект со Сбером</a>, <a href="https://www.fa.ru/university/press-center/bank-v-litse-bazovoy-kafedry-vtb-prinyal-uchastie-v-fintekh-forume-finuniversiteta" target="_blank" rel="noopener">Базовая кафедра ВТБ на финтех-форуме</a>.</li>
+<li>Методы и данные. <a href="https://www.oecd.org/en/publications/developing-vocational-education-and-training-with-artificial-intelligence_e9f76b4e-en/full-report/the-potential-of-artificial-intelligence-in-vocational-education-and-training-development_9d21a104.html" target="_blank" rel="noopener">ОЭСР о прогнозировании спроса на навыки</a>, <a href="https://www.wipo.int/en/web/patentscope" target="_blank" rel="noopener">PATENTSCOPE ВОИС</a>.</li>
+</ul>
+<h3>Что моделирует прототип</h3>
+<p>Барьеры — проверяемые гипотезы. Профили студентов, брифы и индексы спроса демонстрационные. Патентный реестр содержит реальные публикации и поддерживает импорт пополнений. Прогноз зависит от охвата выборки, коммерческий сценарий — от введённых подтверждений заказчика, цены и затрат. Отбор, начисления и этические правила выполняются локально.</p>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>Учебный MVP · Демонстрационные данные</span><a href="https://www.fa.ru/university/structure/university/uso/mediafiles/" target="_blank" rel="noopener">Фирменный стиль Финуниверситета</a></div></footer>
+<noscript><p class="wrap">Включите JavaScript в браузере, чтобы протестировать сценарии.</p></noscript>
+<script src="./app.js" defer></script>
+</body>
+</html>
