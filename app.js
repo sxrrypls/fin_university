@@ -400,10 +400,10 @@ byId("prepareCase").addEventListener("click", () => {
 });
 
 const products = [
-  {id:"cream", name:"Светлая футболка", description:"Футболка с небольшой эмблемой Финуниверситета.", price:25, image:"shirt-cream"},
-  {id:"teal", name:"Бирюзовая футболка", description:"Футболка с изображением главного корпуса.", price:25, image:"shirt-teal"},
+  {id:"cream", name:"Светлая футболка", description:"Светлая футболка с логотипом Финуниверситета.", price:25, image:"shirt-cream"},
+  {id:"teal", name:"Бирюзовая футболка", description:"Бирюзовая футболка с логотипом Финуниверситета.", price:25, image:"shirt-teal"},
   {id:"tote", name:"Шоппер с манулом", description:"Хлопковый шоппер с принтом манула-космонавта.", price:15, image:"tote"},
-  {id:"pallas", name:"Плюшевый манул", description:"Мягкая игрушка с вышитой улыбкой и бирюзовым шарфом.", price:30, image:"pallas"},
+  {id:"pallas", name:"Плюшевый манул", description:"Мягкая игрушка с вышитой улыбкой и логотипом на шарфе.", price:30, image:"pallas"},
   {id:"coffee", name:"Кофе", description:"Стакан кофе в университетской кофейне.", price:10, image:"coffee"}
 ];
 
@@ -431,9 +431,10 @@ function renderShopBalance() {
 }
 
 byId("shopProducts").innerHTML = products.map(({id,name,description,price,image}) =>
-  '<article class="card product-card"><img src="./assets/shop/' + image +
+  '<article class="card product-card"><div class="product-photo product-photo--' + image + '"><img src="./assets/shop/' + image +
   '.webp" width="640" height="640" loading="lazy" decoding="async" alt="' + name +
-  '"><div class="product-body"><h3>' + name + '</h3><p class="meta muted">' + description +
+  '">' + (id !== "tote" ? '<img class="product-logo" src="./assets/shop/finu-logo.png" alt="Логотип Финансового университета">' : '') +
+  '</div><div class="product-body"><h3>' + name + '</h3><p class="meta muted">' + description +
   '</p><div class="product-action"><strong>' + price + ' FinCoin</strong><button class="primary" data-product="' +
   id + '" aria-label="Купить: ' + name + ' за ' + price + ' FinCoin">Купить</button></div>' +
   '<p class="product-message meta" data-message="' + id + '" role="status"></p></div></article>'

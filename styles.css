@@ -211,3 +211,27 @@ section:focus { outline: none }
 .product-message { margin: 0 }
 .product-message:not(:empty) { margin-top: .55rem }
 .shop-rules li + li { margin-top: .45rem }
+
+.product-photo { position: relative }
+.product-photo .product-logo {
+  position: absolute;
+  left: var(--logo-x,50%);
+  top: var(--logo-y);
+  width: var(--logo-width);
+  height: auto;
+  aspect-ratio: auto;
+  transform: translate(-50%,-50%) rotate(var(--logo-angle,0deg));
+  padding: var(--logo-padding,0);
+  border-radius: var(--logo-radius,0);
+  background: var(--logo-background,transparent);
+}
+.product-photo--shirt-cream { --logo-x: 51%; --logo-y: 45%; --logo-width: 22% }
+.product-photo--shirt-teal { --logo-y: 45%; --logo-width: 22% }
+.product-photo--coffee {
+  --logo-y: 53.8%; --logo-width: 30%; --logo-padding: 1.6%;
+  --logo-background: #fff9ee; --logo-radius: 4px;
+}
+.product-photo--pallas {
+  --logo-x: 47%; --logo-y: 67%; --logo-width: 13%; --logo-angle: -10deg;
+  --logo-padding: .85%; --logo-background: #fff9ee; --logo-radius: 2px;
+}
