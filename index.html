@@ -324,81 +324,30 @@ Subset used for Cyrillic and Latin text.
 
 <section id="technology" tabindex="-1" hidden>
 <h2>Технологии Университета 4.0</h2>
-<p class="sub">Четыре примера того, как данные помогают студенту, преподавателю и партнёру.</p>
-<div class="grid">
-<div class="card">
-<h3>Цифровой двойник студента</h3>
-<p>Профиль навыков помогает выбрать проект и понять, что подтянуть перед стартом.</p>
-<label class="control">Интерес<select id="interest"><option value="risk">Риск-аналитика</option><option value="data">Инженерия данных</option></select></label>
-<div id="match" class="callout" aria-live="polite"></div>
-<details><summary>Изменить навыки и проверить согласие</summary>
-<label class="control-inline"><input id="skillEvidence" type="checkbox" checked>Навыки подтверждены учебными работами</label>
-<div id="skills"></div>
-<label class="control-inline"><input id="stretch" type="checkbox">Студент выбрал задание повышенной сложности</label>
-<label class="control-inline"><input id="partnerConsent" type="checkbox">Студент согласен передать контакты и подтверждённые навыки наставнику выбранного проекта</label>
-<button id="sendProfile">Сформировать карточку для наставника</button>
-<p id="profileStatus" class="status notes" role="status"></p>
-</details>
-<div id="rdTimeline" hidden><ol class="timeline meta">
-<li>Дни 1–7. Студент заполняет профиль и решает диагностическую задачу.</li>
-<li>Дни 8–14. Проходит микромодуль и выбирает карточку отраслевой задачи.</li>
-<li>Дни 15–21. Куратор проверяет подбор, студент подтверждает заявку, партнёр назначает наставника и даёт учебную выборку.</li>
-<li>Дни 22–30. Студент отдаёт первый результат на проверку наставнику.</li>
-</ol></div>
-<button id="showTimeline" aria-expanded="false" aria-controls="rdTimeline" style="margin-top:12px">Показать первый месяц</button>
-</div>
-<div class="card">
-<h3>Big Data: какие навыки будут нужны</h3>
-<p>Вакансии и запросы компаний помогают кафедре выбирать, что добавить в учебную программу на горизонте 3–5 лет.</p>
-<label class="control">Горизонт<select id="horizon"><option value="3">3 года</option><option value="4">4 года</option><option value="5">5 лет</option></select></label>
-<label class="control">Сценарий<select id="scenario"><option value="base">Базовый</option><option value="up">Ускорение цифровых проектов</option><option value="down">Сокращение бюджетов</option></select></label>
-<div id="forecast" aria-live="polite"></div>
-<details><summary>Как проверить прогноз</summary>
-<label class="control-inline"><input id="industryEvidence" type="checkbox">Приоритет подтверждён запросами партнёров и независимым источником вакансий</label>
-<p id="forecastPolicy" class="callout meta" role="status"></p>
-<p class="meta">Сравниваем данные вакансий и запросы компаний. Предложение обновить модуль отправляем кафедре после подтверждения из обоих источников.</p>
-</details>
-</div>
-<div class="card" id="patentMonitor">
-<h3>Предиктивная наука: какую тему изучать</h3>
-<p>Сравните темы по реальным патентным публикациям и посмотрите, какая может быть актуальна через два года.</p>
-<label class="control">Исследовательская тема<select id="patent"><option value="graph">Графовые модели для анализа риска</option><option value="syn">Синтетические данные для финансовых исследований</option><option value="doc">Извлечение данных из финансовых документов</option></select></label>
-<p id="patentLeader" class="notes"></p>
-<div id="patentResult" class="callout" aria-live="polite"></div>
-<details><summary>Патентный реестр и обновление данных</summary>
-<p id="patentCoverage" class="muted meta"></p>
-<div class="table-wrap"><table><thead><tr><th scope="col">Тема</th><th scope="col">12 пред. мес.</th><th scope="col">12 посл. мес.</th><th scope="col">Через 2 года*</th></tr></thead><tbody id="patentRank"></tbody></table></div>
-<p class="meta notes muted">* Оценка годового числа семейств через два года при продолжении тренда в сопоставимой выборке.</p>
-<p class="meta"><a href="https://www.wipo.int/en/web/patentscope" target="_blank" rel="noopener">PATENTSCOPE ВОИС</a> · <a href="https://worldwide.espacenet.com/" target="_blank" rel="noopener">Espacenet ЕПВ</a>. Проверяйте новые публикации по темам и загружайте записи. Импорт дополняет реестр и пересчитывает прогноз прямо в браузере.</p>
-<label class="control">Добавить записи в формате JSON<input id="patentFile" type="file" accept=".json,application/json"></label>
-<button id="exportPatents">Скачать реестр и шаблон</button>
-<p id="patentImportStatus" class="status notes" role="status"></p>
-<div id="patentRecords" class="meta notes"></div>
-<p class="meta notes">Формат файла есть в шаблоне. Числа отражают тренд в выборке. Реестр обновляется импортом.</p>
-</details>
-<details><summary>Проверить коммерческий потенциал</summary>
-<p class="meta">Для платного пилота нужны заказчик, проверка новизны и выручка выше затрат.</p>
-<label class="control-inline"><input id="buyer" type="checkbox">Заказчик подтвердил готовность оплатить пилот</label>
-<label class="control">Ожидаемая выручка за 24 месяца, тыс. ₽<input id="pilotBudget" type="number" min="0" step="any" inputmode="decimal"></label>
-<label class="control">Ожидаемые полные затраты за 24 месяца, тыс. ₽<input id="pilotCost" type="number" min="0" step="any" inputmode="decimal"></label>
-<label class="control-inline"><input id="novelty" type="checkbox">Кафедра проверила отличие от аналогов и возможность использования результата</label>
-<p id="marketResult" class="callout meta" role="status"></p>
-</details>
-</div>
-<div class="card">
-<h3>Одна задача компании для разных курсов</h3>
-<p>Выбери курс, чтобы увидеть задание по одному и тому же учебному брифу и критерий приёмки.</p>
-<label class="control">Бриф<select id="brief"><option value="risk">Сбер · мониторинг качества кредитных данных</option><option value="data">ВТБ · аналитика загрузки банковских сервисов</option></select></label>
-<label class="control">Курс<select id="year"><option value="1">Первый</option><option value="2">Второй</option><option value="3">Третий</option><option value="4">Четвёртый</option></select></label>
-<div id="courseCase" class="callout" aria-live="polite"></div>
-<details><summary>Как подготовить кейс к публикации</summary>
-<label class="control-inline"><input id="caseSources" type="checkbox">Автор брифа и источники учебных данных указаны</label>
-<label class="control-inline"><input id="caseReviewed" type="checkbox">Преподаватель проверил критерии и согласовал кейс с наставником</label>
-<label class="control-inline"><input id="casePublic" type="checkbox">Для открытого сценария указана польза для российской образовательной площадки и разрешено повторное использование</label>
-<button id="prepareCase">Подготовить публикацию</button>
-<p id="caseStatus" class="status notes" role="status"></p>
-</details>
-</div>
+<p class="sub">Четыре примера из проекта «Цифровой шторм».</p>
+<div class="stack">
+  <article class="card">
+    <h3>1. Цифровой двойник студента</h3>
+    <p>Это профиль подтверждённых навыков студента. ИИ-тьютор подбирает проект по навыкам и интересам. Если чего-то не хватает, предлагает короткий учебный модуль.</p>
+    <p><strong>Пример.</strong> Первокурсник знает SQL, но слабо владеет Python. Он проходит практикум по обработке таблиц, а затем проверяет качество данных в банковском кейсе. Наставник получает карточку студента только с его согласия.</p>
+  </article>
+  <article class="card">
+    <h3>2. Big Data и спрос на навыки</h3>
+    <p>Кафедра сравнивает вакансии и запросы компаний, чтобы понять, какие навыки могут понадобиться через 3–5 лет.</p>
+    <p><strong>Пример.</strong> Если вакансии и запросы партнёров показывают растущий спрос на проверку ИИ-моделей, кафедра предлагает добавить в программу практикум по их валидации.</p>
+  </article>
+  <article class="card">
+    <h3>3. Предиктивная наука</h3>
+    <p>Система сравнивает патентные публикации за два годовых периода и показывает, какую тему стоит проверить на горизонте двух лет.</p>
+    <p id="technologyPatentSummary" class="notes" aria-live="polite"></p>
+    <p class="notes"><strong>Как проверить коммерческий потенциал.</strong> Найти заказчика, который готов платить, и посчитать, покроет ли выручка разработку и внедрение.</p>
+    <p class="meta"><a href="./data/patents.json" target="_blank" rel="noopener">Патентная выборка</a> · <a href="https://patents.google.com/patent/WO2026015431A1/en" target="_blank" rel="noopener">Пример публикации</a></p>
+  </article>
+  <article class="card">
+    <h3>4. Одна задача компании для разных курсов</h3>
+    <p>Платформа разбивает запрос партнёра на задания по уровню подготовки. Кейс публикуют после проверки наставником и указания источников данных.</p>
+    <p><strong>Пример.</strong> Банк хочет улучшить качество данных. Первый курс ищет пропуски и дубликаты, второй автоматизирует проверки, третий исследует изменения в данных, четвёртый готовит пилот для банка.</p>
+  </article>
 </div>
 </section>
 
@@ -435,15 +384,15 @@ Subset used for Cyrillic and Latin text.
 
 <section id="ethics" tabindex="-1" hidden>
 <h2>Этика ИИ</h2>
-<p class="sub">Десять корпоративных ценностей из п. 3.2 Кодекса этики Финуниверситета влияют на действия платформы. Откройте пример, чтобы посмотреть, какое правило выполняет код.</p>
+<p class="sub">Десять корпоративных ценностей из п. 3.2 Кодекса этики Финуниверситета влияют на действия платформы. Откройте пример, чтобы посмотреть, как ценность применяется в проекте.</p>
 <div class="card">
 <div id="ethicsRules"></div>
-<p class="notes meta"><a href="#dashboard" id="goTechnology">Открыть технологии и применить эти правила</a></p>
+<p class="notes meta"><a href="#dashboard" id="goTechnology">Посмотреть примеры в «Технологиях»</a></p>
 </div>
 </section>
 
 </main>
 <noscript><p class="wrap">Включите JavaScript в браузере, чтобы протестировать сценарии.</p></noscript>
-<script src="./app.js?v=technology-simple" defer></script>
+<script src="./app.js?v=technology-four" defer></script>
 </body>
 </html>
