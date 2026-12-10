@@ -17,26 +17,6 @@ const heatmap = [
     [2, "Учебная защита может стать последним контактом", "Приглашать партнёра на защиту и оформлять решение о пилоте", "Доля кейсов, рассмотренных партнёром для пилота"]
   ]]
 ];
-const criteria = [
-  ["Старт первого кейса за месяц", 35],
-  ["Доступность для всей группы", 30],
-  ["Готовность данных и инфраструктуры", 20],
-  ["Возможность получить внешний эффект", 15]
-];
-const tracks = {
-  a:{title:"А · «Цифровой шторм»", scores:[2,2,3,5],
-    plus:"Быстрая обратная связь от первых покупателей. Сильные команды учатся превращать разработки в продукты.",
-    minus:"Отбор по готовности идеи ограничивает участие первокурсников. На поиск клиента и наставника может уйти больше месяца.",
-    rollout:"Запустить мини-акселератор для команд, уже завершивших учебный кейс и проверивших потребность пользователя."},
-  b:{title:"Б · «Нейросеть территорий»", scores:[2,3,2,5],
-    plus:"Региональный заказчик задаёт измеримый эффект, а результаты можно применить сразу в нескольких программах.",
-    minus:"Пилот зависит от доступа к разнородным региональным данным. Для оценки влияния на регион требуется более длинный период.",
-    rollout:"Начать с одного партнёра, одной открытой выборки и одной задачи, например сопоставления вакансий с содержанием модулей."},
-  c:{title:"В · «Сингулярность кампуса»", scores:[5,5,4,3],
-    plus:"Подбор и короткий учебный кейс доступны всей группе, даже если у студента пока нет стартапа или контакта в компании.",
-    minus:"Нужны владельцы каталога, поддержка наставников и правила обмена данными. Рост числа заявок сам по себе не показывает качества работы.",
-    rollout:"Связать результаты диагностики, запись на консультацию и первый проект в едином маршруте. Начать с одной группы и двух типовых кейсов."}
-};
 const skills = [
   {name:"SQL", start:3, module:"SQL · объединение таблиц и проверка полноты записей"},
   {name:"Python", start:2, module:"Python · обработка таблиц и воспроизводимый анализ"},
@@ -134,30 +114,6 @@ function showHeat(button) {
 }
 byId("heat").addEventListener("click", ({target}) => {
   if (target.matches("button")) showHeat(target);
-});
-
-const strategyKeys = Object.keys(tracks);
-function strategyScore(key) {
-  return criteria.reduce((sum, [,weight], index) => sum + weight * tracks[key].scores[index] / 5, 0);
-}
-byId("strategyMatrix").innerHTML = criteria.map(([name,weight],index) =>
-  '<tr><th scope="row">' + name + '</th><td>' + weight + '%</td>' +
-    strategyKeys.map(key => '<td>' + tracks[key].scores[index] + '/5</td>').join("") + '</tr>'
-).join("") + '<tr><th scope="row">Взвешенный итог</th><td>100%</td>' +
-  strategyKeys.map(key => '<td><strong>' + strategyScore(key) + '/100</strong></td>').join("") + '</tr>';
-const winningStrategy = strategyKeys.reduce((best,key) => strategyScore(key) > strategyScore(best) ? key : best);
-byId("strategyWinner").textContent = 'Выбор для пилота — ' + tracks[winningStrategy].title + ' (' + strategyScore(winningStrategy) +
-  '/100). Решили вес быстрого входа и охват всей группы. Стартапы и региональные кейсы можно подключать после проверки основного маршрута.';
-function showStrategy(key) {
-  const {title, plus, minus, rollout} = tracks[key];
-  byId("strategyButtons").querySelectorAll("button").forEach(button =>
-    button.setAttribute("aria-current", String(button.dataset.strategy === key))
-  );
-  byId("strategyDetail").innerHTML = '<h3>' + title + '</h3><p><strong>Плюс.</strong> ' + plus +
-    '</p><p><strong>Ограничение.</strong> ' + minus + '</p><p><strong>Реализация.</strong> ' + rollout + '</p>';
-}
-byId("strategyButtons").addEventListener("click", ({target}) => {
-  if (target.dataset.strategy) showStrategy(target.dataset.strategy);
 });
 
 byId("skills").innerHTML = skills.map(({name,start},index) =>
@@ -477,7 +433,6 @@ byId("goTechnology").addEventListener("click", () => showPage("technology",true)
 
 function setDefaults() {
   showHeat(byId("heat").querySelector("button"));
-  showStrategy(winningStrategy);
   skills.forEach(({start},index) => byId("skill" + index).value = start);
   ["interest","horizon","scenario","patent","brief","year"].forEach(id => byId(id).selectedIndex = 0);
   ["industryEvidence","stretch","partnerConsent","caseSources","caseReviewed","casePublic"].forEach(id => byId(id).checked = false);
