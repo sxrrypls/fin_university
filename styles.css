@@ -221,17 +221,13 @@ section:focus { outline: none }
   height: auto;
   aspect-ratio: auto;
   transform: translate(-50%,-50%) rotate(var(--logo-angle,0deg));
-  padding: var(--logo-padding,0);
-  border-radius: var(--logo-radius,0);
-  background: var(--logo-background,transparent);
+  background: transparent;
 }
-.product-photo--shirt-cream { --logo-x: 51%; --logo-y: 45%; --logo-width: 22% }
-.product-photo--shirt-teal { --logo-y: 45%; --logo-width: 22% }
+.product-photo--shirt-cream { --logo-x: 51%; --logo-y: 45%; --logo-width: 16% }
+.product-photo--shirt-teal { --logo-y: 45%; --logo-width: 16% }
 .product-photo--coffee {
-  --logo-y: 53.8%; --logo-width: 30%; --logo-padding: 1.6%;
-  --logo-background: #fff9ee; --logo-radius: 4px;
+  --logo-y: 53.8%; --logo-width: 18%;
 }
 .product-photo--pallas {
-  --logo-x: 47%; --logo-y: 67%; --logo-width: 13%; --logo-angle: -10deg;
-  --logo-padding: .85%; --logo-background: #fff9ee; --logo-radius: 2px;
+  --logo-x: 47%; --logo-y: 67%; --logo-width: 10%; --logo-angle: -10deg;
 }

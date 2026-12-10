@@ -433,7 +433,7 @@ function renderShopBalance() {
 byId("shopProducts").innerHTML = products.map(({id,name,description,price,image}) =>
   '<article class="card product-card"><div class="product-photo product-photo--' + image + '"><img src="./assets/shop/' + image +
   '.webp" width="640" height="640" loading="lazy" decoding="async" alt="' + name +
-  '">' + (id !== "tote" ? '<img class="product-logo" src="./assets/shop/finu-logo.png" alt="Логотип Финансового университета">' : '') +
+  '">' + (id !== "tote" ? '<img class="product-logo" src="./assets/shop/finu-mark.png" alt="Знак Финансового университета">' : '') +
   '</div><div class="product-body"><h3>' + name + '</h3><p class="meta muted">' + description +
   '</p><div class="product-action"><strong>' + price + ' FinCoin</strong><button class="primary" data-product="' +
   id + '" aria-label="Купить: ' + name + ' за ' + price + ' FinCoin">Купить</button></div>' +
