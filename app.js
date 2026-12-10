@@ -544,14 +544,6 @@ function setDefaults() {
   byId("rewardStatus").textContent = "";
   updateWallet();
 }
-byId("resetDemo").addEventListener("click", () => {
-  updateLedger(() => {
-    ledger = [];
-    setDefaults();
-    byId("resetStatus").textContent = "Все сценарии возвращены к исходным значениям.";
-    return true;
-  });
-});
 setDefaults();
 byId("patentFile").disabled = true;
 fetch("./data/patents.json").then(response => {
