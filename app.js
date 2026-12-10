@@ -61,25 +61,25 @@ const cases = {
 };
 // Одни и те же правила отображаются в «Этике ИИ» и применяются сервисами.
 const ethicsRules = {
-  mentorship:{value:"Преемственность традиций", where:"Публикация кейса", code:"caseReviewed", allow:({caseReviewed}) => caseReviewed,
+  mentorship:{value:"Преемственность традиций", where:"Публикация кейса", allow:({caseReviewed}) => caseReviewed,
     example:"Карточка кейса остаётся черновиком, пока преподаватель и наставник не проверят её."},
-  attribution:{value:"Порядочность", where:"Публикация кейса и патентный реестр", code:"hasSources", allow:({hasSources}) => hasSources,
+  attribution:{value:"Порядочность", where:"Публикация кейса и патентный реестр", allow:({hasSources}) => hasSources,
     example:"Кейс требует указания автора и источника данных. Мониторинг допускает в расчёт записи только с номером публикации, датой и семейством."},
-  publicBenefit:{value:"Патриотизм", where:"Открытая публикация кейса", code:"hasPublicBenefitAndRights", allow:({hasPublicBenefitAndRights}) => hasPublicBenefitAndRights,
+  publicBenefit:{value:"Патриотизм", where:"Открытая публикация кейса", allow:({hasPublicBenefitAndRights}) => hasPublicBenefitAndRights,
     example:"Открытая версия подходит для передачи другой российской образовательной площадке после подтверждения пользы и прав на повторное использование."},
-  learningFirst:{value:"Приоритет духовного над материальным", where:"Подбор R&D", code:"evidenceScore + interestScore", weight:({evidenceScore, interestScore}) => evidenceScore + interestScore,
+  learningFirst:{value:"Приоритет духовного над материальным", where:"Подбор R&D", weight:({evidenceScore, interestScore}) => evidenceScore + interestScore,
     example:"Алгоритм ранжирует проекты по подтверждённым навыкам и интересу. Баланс FinCoin не участвует в расчёте."},
-  quality:{value:"Профессионализм", where:"Двухлетний прогноз", code:"previous > 0 && recent > 0", allow:({previous, recent}) => previous > 0 && recent > 0,
+  quality:{value:"Профессионализм", where:"Двухлетний прогноз", allow:({previous, recent}) => previous > 0 && recent > 0,
     example:"Если в одном из сравниваемых периодов нет семейства нужной темы, модель выводит «Данные не найдены» и не даёт числового прогноза."},
-  novelty:{value:"Процесс созидания", where:"Коммерческий сценарий", code:"noveltyReview", allow:({noveltyReview}) => noveltyReview,
+  novelty:{value:"Процесс созидания", where:"Коммерческий сценарий", allow:({noveltyReview}) => noveltyReview,
     example:"Тема может получить рекомендацию к платному пилоту только после проверки отличия от аналогов и условий использования результата."},
-  consent:{value:"Партнёрство", where:"Подбор R&D", code:"consent && skillsVerified", allow:({consent, skillsVerified}) => consent && skillsVerified,
+  consent:{value:"Партнёрство", where:"Подбор R&D", allow:({consent, skillsVerified}) => consent && skillsVerified,
     example:"Карточка для наставника появляется после согласия студента и подтверждения навыков. В неё входят только имя, учебный контакт и навыки."},
-  foresight:{value:"Проактивность", where:"Прогноз спроса на навыки", code:"independentSignals", allow:({independentSignals}) => independentSignals,
+  foresight:{value:"Проактивность", where:"Прогноз спроса на навыки", allow:({independentSignals}) => independentSignals,
     example:"Алгоритм заранее подсвечивает приоритетный навык. Кафедре предлагает начать обсуждение после независимого подтверждения сигнала."},
-  development:{value:"Постоянное развитие", where:"Цифровой двойник", code:"skillsVerified", allow:({skillsVerified}) => skillsVerified,
+  development:{value:"Постоянное развитие", where:"Цифровой двойник", allow:({skillsVerified}) => skillsVerified,
     example:"Самооценка не меняет подтверждённый профиль. После проверки работы система использует её результат и предлагает микромодуль для закрытия разрыва."},
-  challenge:{value:"Первенство", where:"Цифровой двойник", code:"optedIn && maxGap <= 1 && skillsVerified", allow:({optedIn, maxGap, skillsVerified}) => optedIn && maxGap <= 1 && skillsVerified,
+  challenge:{value:"Первенство", where:"Цифровой двойник", allow:({optedIn, maxGap, skillsVerified}) => optedIn && maxGap <= 1 && skillsVerified,
     example:"Усложнённый эксперимент предлагается по выбору студента, когда от требований проекта его отделяет максимум один уровень навыка."}
 };
 
@@ -356,11 +356,11 @@ byId("prepareCase").addEventListener("click", () => {
 });
 
 const products = [
-  {id:"cream", name:"Светлая футболка", description:"Светлая футболка с логотипом Финуниверситета.", price:25, image:"shirt-cream"},
-  {id:"teal", name:"Бирюзовая футболка", description:"Бирюзовая футболка с логотипом Финуниверситета.", price:25, image:"shirt-teal"},
-  {id:"tote", name:"Шоппер с манулом", description:"Хлопковый шоппер с принтом манула-космонавта.", price:15, image:"tote"},
-  {id:"pallas", name:"Плюшевый манул", description:"Мягкая игрушка с вышитой улыбкой и логотипом на шарфе.", price:30, image:"pallas"},
-  {id:"coffee", name:"Кофе", description:"Стакан кофе в университетской кофейне.", price:10, image:"coffee"}
+  {id:"cream", name:"Светлая футболка", description:"Светлая футболка с логотипом Финуниверситета.", price:100, image:"shirt-cream"},
+  {id:"teal", name:"Бирюзовая футболка", description:"Бирюзовая футболка с логотипом Финуниверситета.", price:100, image:"shirt-teal"},
+  {id:"tote", name:"Шоппер с манулом", description:"Хлопковый шоппер с принтом манула-космонавта.", price:60, image:"tote"},
+  {id:"pallas", name:"Плюшевый манул", description:"Мягкая игрушка с вышитой улыбкой и логотипом на шарфе.", price:150, image:"pallas"},
+  {id:"coffee", name:"Кофе", description:"Стакан кофе в университетской кофейне.", price:25, image:"coffee"}
 ];
 
 const earnings = {
@@ -373,6 +373,8 @@ const earnings = {
 };
 const ledgerKey = "finuniversity-4-transactions-v1";
 const previousShopKey = "finuniversity-4-shop-v1";
+// Older purchase rows predate the amount field and used the original shop prices.
+const previousProductPrices = {cream:25,teal:25,tote:15,pallas:30,coffee:10};
 const oldRewards = {"reward-mentor":60,"reward-workshop":90,"reward-lab":120};
 const dateFormat = new Intl.DateTimeFormat("ru-RU",{dateStyle:"short",timeZone:"Europe/Moscow"});
 
@@ -388,14 +390,15 @@ function isTransaction(row) {
   if (date !== null && (!Number.isSafeInteger(date) || Number.isNaN(new Date(date).getTime()))) return false;
   if (kind === "earn") return Object.hasOwn(earnings,id);
   if (kind === "oldPurchase") return Object.hasOwn(oldRewards,id);
-  return kind === "purchase" && products.some(product => product.id === id);
+  return kind === "purchase" && products.some(product => product.id === id) &&
+    (amount === undefined ? Object.hasOwn(previousProductPrices,id) : Number.isSafeInteger(amount) && amount > 0);
 }
 
 function transactionAmount({kind,id,amount}) {
   if (kind === "opening") return amount;
   if (kind === "earn") return earnings[id].amount;
   if (kind === "oldPurchase") return -oldRewards[id];
-  return -products.find(product => product.id === id).price;
+  return -(amount ?? previousProductPrices[id]);
 }
 
 function readLedger() {
@@ -476,7 +479,7 @@ byId("shopProducts").addEventListener("click", ({target}) => {
     const missing = product.price - getFinCoinBalance();
     if (missing > 0) return {text:"Не хватает " + missing + " FinCoin."};
     return {text:"Куплено. Списано " + product.price + " FinCoin.",
-      row:{kind:"purchase",id:product.id,date:Date.now()}};
+      row:{kind:"purchase",id:product.id,date:Date.now(),amount:product.price}};
   });
 });
 
@@ -516,11 +519,10 @@ window.addEventListener("storage", event => {
 showEarnEvidence();
 renderFinCoin();
 
-byId("ethicsRules").innerHTML = Object.entries(ethicsRules).map(([key,{value,where,code,example}]) =>
+byId("ethicsRules").innerHTML = Object.entries(ethicsRules).map(([key,{value,where,example}]) =>
   '<details' + (key === "consent" ? ' open' : '') + '><summary>' + value +
   '</summary><p><strong>' + where + '.</strong> ' + example +
-  '</p><p class="meta"><strong>Условие в коде.</strong> <code>' + code.replaceAll("&","&amp;").replaceAll("<","&lt;") +
-  '</code></p></details>'
+  '</p></details>'
 ).join("");
 byId("goTechnology").addEventListener("click", () => showPage("technology",true));
 
