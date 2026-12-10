@@ -105,11 +105,6 @@ ul, ol { padding-left: 1.4em }
 nav { display: flex; gap: 6px; flex-wrap: wrap; padding-block: 9px }
 nav button { white-space: nowrap; border-color: transparent; font-size: .93rem }
 #dashboard { scroll-margin-top: 62px }
-.campus-gallery { margin-top: 29px }
-.photo-card { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden }
-.photo-card img { display: block; width: 100%; height: auto; aspect-ratio: 2.06; object-fit: cover }
-.photo-card figcaption { padding: 10px 15px 12px }
-.photo-card figcaption span { display: block; color: var(--muted); font-size: .81rem }
 main { padding-block: 25px 42px }
 .sub, .muted, small { color: var(--muted) }
 .sub { max-width: 840px; margin-bottom: 19px }
