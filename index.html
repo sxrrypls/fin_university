@@ -212,7 +212,7 @@ Subset used for Cyrillic and Latin text.
    limitations under the License.
 
 -->
-<link rel="stylesheet" href="./styles.css?v=fincoin-mark">
+<link rel="stylesheet" href="./styles.css?v=fincoin-history">
 </head>
 <body>
 <a class="skip-link" href="#dashboard">К содержанию</a>
@@ -407,13 +407,26 @@ Subset used for Cyrillic and Latin text.
 <p class="sub">Мерч Финуниверситета и кофе за университетские монеты.</p>
 
 <div id="shopProducts" class="shop-grid"></div>
-<div class="card shop-rules">
-  <h3>Как заработать FinCoin</h3>
-  <ul>
-    <li><strong>Участие в жизни университета.</strong> За помощь в организации мероприятий, студенческие инициативы и другие активности монеты начисляет администрация университета по своему усмотрению.</li>
-    <li><strong>Оценка «5» на экзамене.</strong> За каждую пятёрку начисляется 5 FinCoin.</li>
-  </ul>
-  <p class="meta muted">Демо магазина. При первом открытии доступны 30 пробных FinCoin. Остаток сохраняется в этом браузере. Выдача товаров в демо не предусмотрена.</p>
+<div class="grid fincoin-details">
+  <div class="card">
+    <h3>Начислить FinCoin</h3>
+    <p class="meta muted">Выбери пример вклада и подтверди, что он прошёл проверку. Каждый пример можно начислить один раз.</p>
+    <label class="control">За что начислить<select id="earnEvent"></select></label>
+    <p id="earnEvidence" class="callout meta"></p>
+    <label class="control-inline"><input id="earnApproved" type="checkbox">Подтвердить основание в демо</label>
+    <button id="earnCredit" class="primary" type="button">Начислить FinCoin</button>
+    <p id="earnStatus" class="notes status meta" role="status"></p>
+  </div>
+  <div class="card">
+    <h3>История транзакций</h3>
+    <div class="table-wrap">
+      <table class="fincoin-history">
+        <thead><tr><th scope="col">Дата</th><th scope="col">За что</th><th scope="col">FinCoin</th></tr></thead>
+        <tbody id="fincoinHistory"></tbody>
+      </table>
+    </div>
+    <p class="notes meta muted">Учебные операции сохраняются в этом браузере. Для первой демонстрации доступно 30 пробных FinCoin.</p>
+  </div>
 </div>
 </section>
 
@@ -428,6 +441,6 @@ Subset used for Cyrillic and Latin text.
 
 </main>
 <noscript><p class="wrap">Включите JavaScript в браузере, чтобы протестировать сценарии.</p></noscript>
-<script src="./app.js?v=strategy-a" defer></script>
+<script src="./app.js?v=fincoin-history" defer></script>
 </body>
 </html>

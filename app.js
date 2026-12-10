@@ -363,27 +363,97 @@ const products = [
   {id:"coffee", name:"Кофе", description:"Стакан кофе в университетской кофейне.", price:10, image:"coffee"}
 ];
 
-const shopKey = "finuniversity-4-shop-v1";
-const startingBalance = 30;
-const previousAmounts = {
-  feedback:20, challenge:100, mentor:50, anomaly:40, market:150, export:70,
-  "reward-mentor":-60, "reward-workshop":-90, "reward-lab":-120
+const earnings = {
+  feedback:{name:"Улучшение ИИ-тьютора", amount:20, evidence:"Преподаватель подтвердил, что обезличенный разбор ошибок в микрокурсе помог обновить программу для следующего потока."},
+  challenge:{name:"Data Challenge", amount:100, evidence:"Решение задачи индустриального партнёра прошло валидацию кода и было принято по критериям конкурса."},
+  mentor:{name:"Проактивное наставничество", amount:50, evidence:"Старшекурсник подготовил учебный модуль, который использовали первокурсники."},
+  anomaly:{name:"Сообщение об аномалии", amount:40, evidence:"Ответственное подразделение приняло и подтвердило сообщение об ошибке через внутренний канал."},
+  market:{name:"Создание рыночной ценности", amount:150, evidence:"Акселератор подтвердил, что из курсовой работы получился работающий MVP и поступила первая оплата от клиента."},
+  export:{name:"Экспорт знаний", amount:70, evidence:"Подтверждено использование открытого модуля по истории российской финансовой инженерии на другой образовательной платформе страны."}
 };
-function readShopBalance() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(shopKey) ?? "null");
-    if (Number.isSafeInteger(saved) && saved >= 0) return saved;
-    const previous = JSON.parse(localStorage.getItem("finuniversity-4-wallet-v1") ?? "null");
-    if (Array.isArray(previous) && previous.some(id => Object.hasOwn(previousAmounts,id))) {
-      return Math.max(0,[...new Set(previous)].reduce((total,id) =>
-        total + (Object.hasOwn(previousAmounts,id) ? previousAmounts[id] : 0),0));
-    }
-  } catch {}
-  return null;
+const ledgerKey = "finuniversity-4-transactions-v1";
+const previousShopKey = "finuniversity-4-shop-v1";
+const oldRewards = {"reward-mentor":60,"reward-workshop":90,"reward-lab":120};
+const dateFormat = new Intl.DateTimeFormat("ru-RU",{dateStyle:"short",timeZone:"Europe/Moscow"});
+
+function readStored(key) {
+  try { return JSON.parse(localStorage.getItem(key) ?? "null"); }
+  catch { return null; }
 }
-let shopBalance = readShopBalance() ?? startingBalance;
-function renderShopBalance() {
-  byId("shopBalance").textContent = shopBalance + " FinCoin";
+
+function isTransaction(row) {
+  if (!row || typeof row !== "object") return false;
+  const {kind,id,date,amount} = row;
+  if (kind === "opening") return id === "initial" && date === null && Number.isSafeInteger(amount) && amount >= 0;
+  if (date !== null && (!Number.isSafeInteger(date) || Number.isNaN(new Date(date).getTime()))) return false;
+  if (kind === "earn") return Object.hasOwn(earnings,id);
+  if (kind === "oldPurchase") return Object.hasOwn(oldRewards,id);
+  return kind === "purchase" && products.some(product => product.id === id);
+}
+
+function transactionAmount({kind,id,amount}) {
+  if (kind === "opening") return amount;
+  if (kind === "earn") return earnings[id].amount;
+  if (kind === "oldPurchase") return -oldRewards[id];
+  return -products.find(product => product.id === id).price;
+}
+
+function readLedger() {
+  const saved = readStored(ledgerKey);
+  if (Array.isArray(saved) && saved.length && saved.every(isTransaction)) return saved;
+
+  const shop = readStored(previousShopKey);
+  const old = readStored("finuniversity-4-wallet-v1");
+  const previous = Array.isArray(old) ? [...new Set(old)].filter(id => Object.hasOwn(earnings,id) || Object.hasOwn(oldRewards,id)) : [];
+  const original = previous.map(id => ({kind:Object.hasOwn(earnings,id) ? "earn" : "oldPurchase",id,date:null}));
+  const originalBalance = original.reduce((sum,row) => sum + transactionAmount(row),0);
+  if (Number.isSafeInteger(shop) && shop >= 0 && (!original.length || shop !== originalBalance)) {
+    return [{kind:"opening",id:"initial",date:null,amount:shop,migrated:true,credited:previous.filter(id => Object.hasOwn(earnings,id))}];
+  }
+  if (original.length && originalBalance >= 0) return original;
+  return [{kind:"opening",id:"initial",date:null,amount:30}];
+}
+
+let fincoinLedger = readLedger();
+let storageUnavailable = false;
+function updateFinCoinStatus(message,action) {
+  const apply = () => {
+    if (!storageUnavailable) fincoinLedger = readLedger();
+    const result = action();
+    if (result.row) {
+      fincoinLedger.push(result.row);
+      try { localStorage.setItem(ledgerKey,JSON.stringify(fincoinLedger)); }
+      catch { storageUnavailable = true; }
+    }
+    message.textContent = result.text;
+    renderFinCoin();
+  };
+  if (navigator.locks) navigator.locks.request(ledgerKey,apply);
+  else apply();
+}
+
+function getFinCoinBalance() {
+  return fincoinLedger.reduce((sum,row) => sum + transactionAmount(row),0);
+}
+
+function describeTransaction(row) {
+  if (row.kind === "earn") return [earnings[row.id].name,earnings[row.id].evidence];
+  if (row.kind === "purchase") return [products.find(product => product.id === row.id).name,"Покупка в магазине FinCoin."];
+  if (row.kind === "oldPurchase") return ["Покупка из прежнего каталога","Списание из предыдущей версии."];
+  if (row.migrated) return ["Перенос остатка","В предыдущем магазине отдельно сохранялся только остаток."];
+  return ["Старт демо","Пробные монеты для знакомства с магазином."];
+}
+
+function renderFinCoin() {
+  byId("shopBalance").textContent = getFinCoinBalance() + " FinCoin";
+  byId("fincoinHistory").innerHTML = fincoinLedger.slice().reverse().map(row => {
+    const [name,reason] = describeTransaction(row);
+    const date = row.date === null ? "—" : dateFormat.format(row.date);
+    const amount = transactionAmount(row);
+    const value = amount > 0 ? "+" + amount : amount < 0 ? "−" + Math.abs(amount) : "0";
+    return '<tr><td>' + date + '</td><td><strong>' + name + '</strong><small>' + reason +
+      '</small></td><td class="fincoin-amount' + (amount > 0 ? ' fincoin-amount--credit' : '') + '">' + value + '</td></tr>';
+  }).join("");
 }
 
 byId("shopProducts").innerHTML = products.map(({id,name,description,price,image}) =>
@@ -402,26 +472,49 @@ byId("shopProducts").addEventListener("click", ({target}) => {
   const product = products.find(item => item.id === button.dataset.product);
   if (!product) return;
   const message = byId("shopProducts").querySelector('[data-message="' + product.id + '"]');
-  const purchase = () => {
-    shopBalance = readShopBalance() ?? shopBalance;
-    if (shopBalance < product.price) {
-      message.textContent = "Не хватает " + (product.price - shopBalance) + " FinCoin.";
-    } else {
-      shopBalance -= product.price;
-      try { localStorage.setItem(shopKey,JSON.stringify(shopBalance)); } catch {}
-      message.textContent = "Куплено. Списано " + product.price + " FinCoin.";
+  updateFinCoinStatus(message, () => {
+    const missing = product.price - getFinCoinBalance();
+    if (missing > 0) return {text:"Не хватает " + missing + " FinCoin."};
+    return {text:"Куплено. Списано " + product.price + " FinCoin.",
+      row:{kind:"purchase",id:product.id,date:Date.now()}};
+  });
+});
+
+const earnEvent = byId("earnEvent");
+const earnApproved = byId("earnApproved");
+const earnStatus = byId("earnStatus");
+earnEvent.innerHTML = Object.entries(earnings).map(([id,{name,amount}]) =>
+  '<option value="' + id + '">' + name + ' · +' + amount + ' FinCoin</option>'
+).join("");
+function showEarnEvidence() {
+  byId("earnEvidence").textContent = earnings[earnEvent.value || "feedback"].evidence;
+  earnApproved.checked = false;
+  earnStatus.textContent = "";
+}
+earnEvent.addEventListener("change",showEarnEvidence);
+byId("earnCredit").addEventListener("click", () => {
+  const id = earnEvent.value;
+  const approved = earnApproved.checked;
+  if (!Object.hasOwn(earnings,id)) return;
+  updateFinCoinStatus(earnStatus,() => {
+    if (fincoinLedger.some(row => row.kind === "earn" && row.id === id ||
+      row.kind === "opening" && Array.isArray(row.credited) && row.credited.includes(id))) {
+      return {text:"Это начисление уже есть в истории."};
     }
-    renderShopBalance();
-  };
-  if (navigator.locks) navigator.locks.request(shopKey,purchase);
-  else purchase();
+    if (!approved) return {text:"Подтверди основание для начисления."};
+    earnApproved.checked = false;
+    return {text:"Начислено +" + earnings[id].amount + " FinCoin.",
+      row:{kind:"earn",id,date:Date.now()}};
+  });
 });
 window.addEventListener("storage", event => {
-  if (event.key !== shopKey) return;
-  shopBalance = readShopBalance() ?? startingBalance;
-  renderShopBalance();
+  if (event.key !== ledgerKey) return;
+  fincoinLedger = readLedger();
+  storageUnavailable = false;
+  renderFinCoin();
 });
-renderShopBalance();
+showEarnEvidence();
+renderFinCoin();
 
 byId("ethicsRules").innerHTML = Object.entries(ethicsRules).map(([key,{value,where,code,example}]) =>
   '<details' + (key === "consent" ? ' open' : '') + '><summary>' + value +

@@ -210,7 +210,6 @@ section:focus { outline: none }
 .product-action strong { color: var(--brand); white-space: nowrap }
 .product-message { margin: 0 }
 .product-message:not(:empty) { margin-top: .55rem }
-.shop-rules li + li { margin-top: .45rem }
 
 .product-photo { position: relative }
 .product-photo .product-logo {
@@ -231,3 +230,10 @@ section:focus { outline: none }
 .product-photo--pallas {
   --logo-x: 47%; --logo-y: 67%; --logo-width: 10%; --logo-angle: -10deg;
 }
+
+.fincoin-details { align-items: start }
+.fincoin-history td:first-child, .fincoin-history td:last-child { white-space: nowrap }
+.fincoin-history td:last-child, .fincoin-history th:last-child { text-align: right }
+.fincoin-history small { display: block; margin-top: .2rem }
+.fincoin-amount { font-weight: 700; font-variant-numeric: tabular-nums }
+.fincoin-amount--credit { color: var(--brand) }
