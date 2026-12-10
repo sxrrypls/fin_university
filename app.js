@@ -139,16 +139,16 @@ function updateMatch() {
     const score = ethicsRules.learningFirst.weight({evidenceScore:80 * coverage / current.length, interestScore:interest === key ? 20 : 0});
     return {...project, key, score};
   }).sort((a,b) => b.score - a.score || Number(b.key === interest) - Number(a.key === interest));
-  const [best, next] = ranked;
+  const [best] = ranked;
   recommendedProject = best;
   const gaps = best.required.map((need,index) => Math.max(need - current[index], 0));
   const maxGap = Math.max(...gaps);
   const module = maxGap > 0 ? skills[gaps.indexOf(maxGap)].module : "Вводный модуль проекта и встреча с наставником";
   const optedIn = byId("stretch").checked;
   const advanced = ethicsRules.challenge.allow({skillsVerified,maxGap,optedIn});
-  byId("match").innerHTML = '<strong>' + best.name + ' · ' + Math.round(best.score) + '/100</strong>' +
+  byId("match").innerHTML = '<strong>' + best.name + '</strong>' +
     '<p class="meta">Стартовая работа. ' + best.task + '</p><p class="meta"><strong>Следующий шаг.</strong> ' + module +
-    '.</p><p class="meta muted">Второй вариант · ' + next.name + ' · ' + Math.round(next.score) + '/100.</p>' +
+    '.</p>' +
     (optedIn ? '<p class="meta"><strong>Первенство.</strong> ' + (advanced ? "Можно выбрать эксперимент: проверить гипотезу на второй выборке и обсудить результат с наставником." : "Сначала закройте разрыв по навыкам, затем вернитесь к усложнённому маршруту.") + '</p>' : '');
 }
 byId("sendProfile").addEventListener("click", () => {
@@ -174,10 +174,10 @@ function updateForecast() {
   const rows = demand.map(item => ({
     ...item, score: 100 + horizon * (item.trend + scenario * item.sensitivity)
   })).sort((a,b) => b.score - a.score);
-  byId("forecast").innerHTML = '<p class="meta muted">Учебный индекс (сегодня = 100). Формула: 100 + горизонт × годовое изменение по сценарию.</p>' +
+  byId("forecast").innerHTML = '<p class="meta muted">Учебный индекс спроса (сегодня = 100).</p>' +
     rows.map(row => '<div class="bar-row"><span>' + row.name + '</span><div class="track" aria-hidden="true"><span style="width:' +
       (row.score / 1.7) + '%"></span></div><strong>' + row.score + '</strong></div>').join("") +
-    '<p class="callout"><strong>Приоритет в сценарии.</strong> Вынести на обсуждение модуль «' + rows[0].action + '».</p>';
+    '<p class="callout"><strong>Приоритет в сценарии.</strong> Модуль для обсуждения «' + rows[0].action + '».</p>';
   const independentSignals = byId("industryEvidence").checked;
   byId("forecastPolicy").textContent = ethicsRules.foresight.allow({independentSignals})
     ? "Проактивность. Сигнал подтверждён. Предложение об обновлении модуля можно направить кафедре для рассмотрения."
@@ -231,12 +231,11 @@ function updatePatent() {
   byId("patentLeader").textContent = leads ? "Первый кандидат для исследования к " + horizon + " по активности в выборке — «" + patentTopics[top.key].name + "»."
     : "Однозначный лидер по этой выборке не определён.";
   const outcome = selected.prediction === null ? "Данные не найдены. Для расчёта нужны записи за оба периода."
-    : 'К ' + horizon + ' сценарий даёт ' + selected.prediction + ' семейств в годовом окне. ' +
-      (leads && top.key === key ? 'Это самый высокий прогноз в выборке.' : 'Сравните с другими темами в таблице.');
+    : 'К ' + horizon + ' прогнозируется ' + selected.prediction + ' патентных семейств за год по этой выборке.';
   byId("patentResult").innerHTML = '<p><strong>' + topic.name + '.</strong> ' + topic.scope +
     '</p><p><strong>Сценарий актуальности.</strong> ' + outcome +
     '</p><p class="meta"><strong>Проверка на пилоте.</strong> ' + topic.trial +
-    '</p><p class="meta muted">Формула: последние 12 месяцев + 2 × изменение к предыдущим 12 месяцам, минимум 0. Это сценарная оценка, точность на внешних данных не измерена.</p>';
+    '</p>';
   const records = patentRecords.filter(record => record.topic === key).sort((a,b) => b.date.localeCompare(a.date));
   byId("patentRecords").innerHTML = '<ul>' + records.slice(0,20).map(({publication,date}) =>
     '<li><a href="https://patents.google.com/patent/' + publication + '/en" target="_blank" rel="noopener">' + publication + '</a> · ' + date + '</li>'

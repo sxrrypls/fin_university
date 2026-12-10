@@ -323,20 +323,22 @@ Subset used for Cyrillic and Latin text.
 </section>
 
 <section id="technology" tabindex="-1" hidden>
-<h2>Как данные превращаются в решения</h2>
-<p class="sub">Ценности из Кодекса этики задают правила подбора проектов, передачи профиля, публикации кейсов и отбора исследовательских тем. Патентные публикации реальные. Профили студентов и отраслевые сценарии демонстрационные.</p>
+<h2>Технологии Университета 4.0</h2>
+<p class="sub">Четыре примера того, как данные помогают студенту, преподавателю и партнёру.</p>
 <div class="grid">
 <div class="card">
-<h3>Цифровой двойник и подбор R&amp;D</h3>
-<p class="meta muted">Навыки подтверждают диагностическая работа, портфолио и рубрика наставника. Шкала 0–5. Здесь значения можно изменить вручную.</p>
-<label class="control-inline"><input id="skillEvidence" type="checkbox" checked>Уровни навыков подтверждены работами</label>
-<div id="skills"></div>
+<h3>Цифровой двойник студента</h3>
+<p>Профиль навыков помогает выбрать проект и понять, что подтянуть перед стартом.</p>
 <label class="control">Интерес<select id="interest"><option value="risk">Риск-аналитика</option><option value="data">Инженерия данных</option></select></label>
 <div id="match" class="callout" aria-live="polite"></div>
+<details><summary>Изменить навыки и проверить согласие</summary>
+<label class="control-inline"><input id="skillEvidence" type="checkbox" checked>Навыки подтверждены учебными работами</label>
+<div id="skills"></div>
 <label class="control-inline"><input id="stretch" type="checkbox">Студент выбрал задание повышенной сложности</label>
 <label class="control-inline"><input id="partnerConsent" type="checkbox">Студент согласен передать контакты и подтверждённые навыки наставнику выбранного проекта</label>
 <button id="sendProfile">Сформировать карточку для наставника</button>
 <p id="profileStatus" class="status notes" role="status"></p>
+</details>
 <div id="rdTimeline" hidden><ol class="timeline meta">
 <li>Дни 1–7. Студент заполняет профиль и решает диагностическую задачу.</li>
 <li>Дни 8–14. Проходит микромодуль и выбирает карточку отраслевой задачи.</li>
@@ -344,39 +346,38 @@ Subset used for Cyrillic and Latin text.
 <li>Дни 22–30. Студент отдаёт первый результат на проверку наставнику.</li>
 </ol></div>
 <button id="showTimeline" aria-expanded="false" aria-controls="rdTimeline" style="margin-top:12px">Показать первый месяц</button>
-<details><summary>Правило подбора</summary><p class="meta">Для каждого проекта усредняются три отношения «имеющийся навык / требуемый» с ограничением до 1. Покрытие даёт до 80 баллов из 100, интерес — ещё 20. При равенстве выше проект по интересу. Микромодуль закрывает самый большой абсолютный разрыв требований. Балл служит для объяснения подбора. Заявку подтверждают студент и куратор.</p></details>
 </div>
 <div class="card">
-<h3>Big Data · сигналы спроса на 3–5 лет</h3>
+<h3>Big Data: какие навыки будут нужны</h3>
+<p>Вакансии и запросы компаний помогают кафедре выбирать, что добавить в учебную программу на горизонте 3–5 лет.</p>
 <label class="control">Горизонт<select id="horizon"><option value="3">3 года</option><option value="4">4 года</option><option value="5">5 лет</option></select></label>
 <label class="control">Сценарий<select id="scenario"><option value="base">Базовый</option><option value="up">Ускорение цифровых проектов</option><option value="down">Сокращение бюджетов</option></select></label>
 <div id="forecast" aria-live="polite"></div>
+<details><summary>Как проверить прогноз</summary>
 <label class="control-inline"><input id="industryEvidence" type="checkbox">Приоритет подтверждён запросами партнёров и независимым источником вакансий</label>
 <p id="forecastPolicy" class="callout meta" role="status"></p>
-<details><summary>Как построить промышленную модель</summary>
-<p class="meta">Ежеквартально собирать вакансии, агрегированные запросы работодателей, отраслевые стратегии и динамику финансирования проектов. Удалять дубли вакансий, сопоставлять синонимы навыков и проверять покрытие по отраслям и регионам.</p>
-<p class="meta">Обучать модель по временным рядам, оценивать ошибку на отложенных периодах и сравнивать с простым прогнозом по тренду. Публиковать диапазоны и допущения. Если спрос подтверждают несколько источников, образовательный комитет решает, какой модуль обновить, и сверяет результат после пилота.</p>
+<p class="meta">Сравниваем данные вакансий и запросы компаний. Предложение обновить модуль отправляем кафедре после подтверждения из обоих источников.</p>
 </details>
 </div>
 <div class="card" id="patentMonitor">
-<h3>Предиктивная наука · патенты и прогноз на 24 месяца</h3>
-<p class="meta">Мониторинг считает патентные семейства по проверяемым публикациям и отдельно оценивает готовность темы к коммерческому пилоту.</p>
-<p id="patentCoverage" class="muted meta"></p>
+<h3>Предиктивная наука: какую тему изучать</h3>
+<p>Сравните темы по реальным патентным публикациям и посмотрите, какая может быть актуальна через два года.</p>
 <label class="control">Исследовательская тема<select id="patent"><option value="graph">Графовые модели для анализа риска</option><option value="syn">Синтетические данные для финансовых исследований</option><option value="doc">Извлечение данных из финансовых документов</option></select></label>
-<div class="table-wrap"><table><thead><tr><th scope="col">Тема</th><th scope="col">12 пред. мес.</th><th scope="col">12 посл. мес.</th><th scope="col">Через 2 года*</th></tr></thead><tbody id="patentRank"></tbody></table></div>
-<p class="meta notes muted">* Оценка годового числа семейств через два года при продолжении тренда в сопоставимой выборке.</p>
 <p id="patentLeader" class="notes"></p>
 <div id="patentResult" class="callout" aria-live="polite"></div>
 <details><summary>Патентный реестр и обновление данных</summary>
+<p id="patentCoverage" class="muted meta"></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Тема</th><th scope="col">12 пред. мес.</th><th scope="col">12 посл. мес.</th><th scope="col">Через 2 года*</th></tr></thead><tbody id="patentRank"></tbody></table></div>
+<p class="meta notes muted">* Оценка годового числа семейств через два года при продолжении тренда в сопоставимой выборке.</p>
 <p class="meta"><a href="https://www.wipo.int/en/web/patentscope" target="_blank" rel="noopener">PATENTSCOPE ВОИС</a> · <a href="https://worldwide.espacenet.com/" target="_blank" rel="noopener">Espacenet ЕПВ</a>. Проверяйте новые публикации по темам и загружайте записи. Импорт дополняет реестр и пересчитывает прогноз прямо в браузере.</p>
 <label class="control">Добавить записи в формате JSON<input id="patentFile" type="file" accept=".json,application/json"></label>
 <button id="exportPatents">Скачать реестр и шаблон</button>
 <p id="patentImportStatus" class="status notes" role="status"></p>
 <div id="patentRecords" class="meta notes"></div>
-<p class="meta notes">Поля записи: <code>topic</code> (graph, syn или doc), <code>publication</code> (номер), <code>family</code> (идентификатор семейства), <code>date</code> (ГГГГ-ММ-ДД). Для промышленного мониторинга: еженедельная загрузка через авторизованный EPO OPS, классификация названий и аннотаций по темам, сверка с PATENTSCOPE, проверка на прошлых периодах. Автоматический поток к данному HTML не подключён.</p>
+<p class="meta notes">Формат файла есть в шаблоне. Числа отражают тренд в выборке. Реестр обновляется импортом.</p>
 </details>
-<details open><summary>Коммерческий сценарий пилота</summary>
-<p class="meta">Введите сценарные данные по выбранной теме. Для выручки используйте цену пилота и обоснованные продажи, для затрат — разработку, внедрение и поддержку. Патентный тренд измеряется отдельно.</p>
+<details><summary>Проверить коммерческий потенциал</summary>
+<p class="meta">Для платного пилота нужны заказчик, проверка новизны и выручка выше затрат.</p>
 <label class="control-inline"><input id="buyer" type="checkbox">Заказчик подтвердил готовность оплатить пилот</label>
 <label class="control">Ожидаемая выручка за 24 месяца, тыс. ₽<input id="pilotBudget" type="number" min="0" step="any" inputmode="decimal"></label>
 <label class="control">Ожидаемые полные затраты за 24 месяца, тыс. ₽<input id="pilotCost" type="number" min="0" step="any" inputmode="decimal"></label>
@@ -385,16 +386,18 @@ Subset used for Cyrillic and Latin text.
 </details>
 </div>
 <div class="card">
-<h3>Один бриф · кейсы по курсам</h3>
-<p class="meta muted">Демонстрационные брифы с условными ролями Сбера и ВТБ.</p>
+<h3>Одна задача компании для разных курсов</h3>
+<p>Выбери курс, чтобы увидеть задание по одному и тому же учебному брифу и критерий приёмки.</p>
 <label class="control">Бриф<select id="brief"><option value="risk">Сбер · мониторинг качества кредитных данных</option><option value="data">ВТБ · аналитика загрузки банковских сервисов</option></select></label>
 <label class="control">Курс<select id="year"><option value="1">Первый</option><option value="2">Второй</option><option value="3">Третий</option><option value="4">Четвёртый</option></select></label>
 <div id="courseCase" class="callout" aria-live="polite"></div>
+<details><summary>Как подготовить кейс к публикации</summary>
 <label class="control-inline"><input id="caseSources" type="checkbox">Автор брифа и источники учебных данных указаны</label>
 <label class="control-inline"><input id="caseReviewed" type="checkbox">Преподаватель проверил критерии и согласовал кейс с наставником</label>
 <label class="control-inline"><input id="casePublic" type="checkbox">Для открытого сценария указана польза для российской образовательной площадки и разрешено повторное использование</label>
 <button id="prepareCase">Подготовить публикацию</button>
 <p id="caseStatus" class="status notes" role="status"></p>
+</details>
 </div>
 </div>
 </section>
@@ -441,6 +444,6 @@ Subset used for Cyrillic and Latin text.
 
 </main>
 <noscript><p class="wrap">Включите JavaScript в браузере, чтобы протестировать сценарии.</p></noscript>
-<script src="./app.js?v=fincoin-prices" defer></script>
+<script src="./app.js?v=technology-simple" defer></script>
 </body>
 </html>
